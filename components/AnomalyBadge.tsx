@@ -7,11 +7,16 @@ interface AnomalyBadgeProps {
   tone?: 'warn' | 'danger';
 }
 
+const TONE_CONFIG = {
+  warn:   { bg: '#FFF8E1', text: '#B46000', border: colors.warning },
+  danger: { bg: '#FFF0EE', text: '#B91C1C', border: colors.negative },
+};
+
 export function AnomalyBadge({ label = 'Anomaly', tone = 'warn' }: AnomalyBadgeProps) {
-  const bg = tone === 'danger' ? colors.danger : colors.warning;
+  const cfg = TONE_CONFIG[tone];
   return (
-    <View style={[styles.badge, { backgroundColor: bg }]}>
-      <Text style={styles.text}>{label}</Text>
+    <View style={[styles.badge, { backgroundColor: cfg.bg, borderColor: cfg.border }]}>
+      <Text style={[styles.text, { color: cfg.text }]}>{label}</Text>
     </View>
   );
 }
@@ -19,9 +24,10 @@ export function AnomalyBadge({ label = 'Anomaly', tone = 'warn' }: AnomalyBadgeP
 const styles = StyleSheet.create({
   badge: {
     paddingHorizontal: spacing.sm,
-    paddingVertical: 2,
+    paddingVertical: 4,
     borderRadius: radius.pill,
     alignSelf: 'flex-start',
+    borderWidth: 1,
   },
-  text: { ...typography.caption, color: '#1F1300', fontWeight: '700' },
+  text: { ...typography.caption, fontWeight: '700' },
 });

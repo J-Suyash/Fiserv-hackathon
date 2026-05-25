@@ -1,0 +1,6 @@
+Date,Merchant,Amount,Category
+2026-02-01,Swiggy,250,Food
+2026-02-02,Uber,abc,Travel
+2026-02-03,Netflix,-499,Subscriptions
+,Amazon,1200,Shopping
+2026-02-05,BESCOM,800,Utilities

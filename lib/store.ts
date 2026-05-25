@@ -1,18 +1,16 @@
-import type { Transaction, DataSource } from './types';
+import type { Transaction, DataSource, CategoryBudgets } from './types';
 import { DEMO_TRANSACTIONS } from './demoData';
 
-/**
- * Minimal in-memory session store.
- * Replace with Zustand/Context if reactive cross-screen updates become necessary.
- */
 interface SessionState {
   source: DataSource;
   transactions: Transaction[];
+  budgets: CategoryBudgets | null;
 }
 
 let session: SessionState = {
   source: 'demo',
   transactions: DEMO_TRANSACTIONS,
+  budgets: null,
 };
 
 export function getSession(): SessionState {
@@ -24,5 +22,13 @@ export function setSession(next: SessionState): void {
 }
 
 export function resetToDemo(): void {
-  session = { source: 'demo', transactions: DEMO_TRANSACTIONS };
+  session = { source: 'demo', transactions: DEMO_TRANSACTIONS, budgets: null };
+}
+
+export function setBudgets(budgets: CategoryBudgets): void {
+  session = { ...session, budgets };
+}
+
+export function clearBudgets(): void {
+  session = { ...session, budgets: null };
 }

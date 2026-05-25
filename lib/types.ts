@@ -30,3 +30,5 @@ export interface Insight {
   category?: CategoryName;
   severity: 'info' | 'warn' | 'critical';
 }
+
+export type CategoryBudgets = Record<CategoryName, number>;

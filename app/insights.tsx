@@ -52,15 +52,15 @@ const styles = StyleSheet.create({
     width: '100%',
   },
   summary: {
-    backgroundColor: colors.surface,
+    backgroundColor: '#E8F8F5',
     padding: spacing.lg,
     borderRadius: radius.lg,
     gap: spacing.xs,
     borderLeftWidth: 4,
-    borderLeftColor: colors.accent,
+    borderLeftColor: colors.primary,
   },
   kicker: { ...typography.caption, color: colors.textSubtle, letterSpacing: 1 },
-  total: { ...typography.display, color: colors.accent },
+  total: { ...typography.display, color: colors.primary },
   totalSub: { ...typography.body, color: colors.textMuted },
   empty: { ...typography.body, color: colors.textMuted, textAlign: 'center', padding: spacing.xl },
 });
